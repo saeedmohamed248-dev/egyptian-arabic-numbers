@@ -27,7 +27,7 @@ Pure Python, no dependencies, works on 3.9 and later.
 ## Install
 
 ```bash
-pip install egyptian-arabic-numbers
+pip install git+https://github.com/saeedmohamed248-dev/egyptian-arabic-numbers.git
 ```
 
 Or from a checkout, with the tests:
@@ -111,6 +111,13 @@ The two results in the first example are the same words read two ways: the code 
 - Reads what people say; it does not add diacritics or generate every regional variant. Egyptian colloquial and standard Arabic forms are both recognised on input.
 - Does not decide what a number means in your domain — whether `150` is a price, a quantity or a count is yours to interpret.
 - A bare «مية» with nothing around it stays a word. That is the intended behaviour, not a gap: it is the most common false positive in this language.
+
+## What this fixed
+
+The reader and the writer were first written separately, in a workshop voice assistant that took spoken expenses and read amounts back aloud. Making them round-trip against each other turned up two bugs that had been invisible while each half was used on its own:
+
+- The writer produced «تسعمية تلاتة وخمسين» with no «و» between the parts, and the reader could not parse that back - it read the hundreds and stopped at 900, silently losing the rest. Every part is now joined with «و», and the round trip is a test.
+- 13 was written «تلاتاشر», but the reader only knew «تلتاشر». A thirteenth of anything came back as words. Both spellings are in the table now, with a test.
 
 ## Tests
 
