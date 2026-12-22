@@ -127,6 +127,8 @@ python -m pytest
 
 117 tests: the disambiguation cases above one by one, the round trip, part numbers, and property tests with Hypothesis over the whole range.
 
+The badge runs those same tests on GitHub Actions, on Python 3.9, 3.10, 3.11, 3.12 and 3.13, on every push to `main` and every pull request. The round trip is part of that run, so a green badge means the two directions still agree on every version.
+
 ## Licence
 
 MIT.
